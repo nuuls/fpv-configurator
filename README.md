@@ -34,7 +34,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `pnpm check` and `pnpm build` o
 `master` are deployed to GitHub Pages: <https://nuuls.github.io/fpv-configurator/>. This needs _Settings → Pages →
 Source_ set to **GitHub Actions** once.
 
-Architecture and conventions are documented in [CLAUDE.md](./CLAUDE.md).
+Architecture and conventions are documented in [AGENTS.md](./AGENTS.md).
 
 ## Built on other projects
 

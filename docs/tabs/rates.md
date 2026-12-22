@@ -87,7 +87,7 @@ On real hardware:
   different yaw rates would overwrite them on the first edit.
 - Column labels follow Betaflight Configurator, except Betaflight's second column: "Super rate" (what everyone
   calls it, and the Configurator's own help text) instead of a second bare "Rate".
-- `quick_rates_rc_expo` isn't in any MSP message and can't be read (CLAUDE.md: `MSP2_CLI_SETTING` reads fail), so
+- `quick_rates_rc_expo` isn't in any MSP message and can't be read (AGENTS.md: `MSP2_CLI_SETTING` reads fail), so
   the Quick curve is drawn for its default, OFF. With it ON the curve's ends are the same, only the bend differs.
 - Identical axes share one curve and one legend entry — three lines on top of each other would hide two.
 - Chart colours: blue / orange / green per axis (not per line), checked for colour-blind separation on both
