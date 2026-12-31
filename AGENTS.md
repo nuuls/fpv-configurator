@@ -48,6 +48,9 @@ does; format rules are in `docs/README.md`.
   _Open questions_, ask the user instead of inventing behaviour.
 - Never build anything listed under **Never** in `SPEC.md`, and don't add controls a tab spec doesn't list.
 - When behaviour changes, update the spec in the same change; set `Status: built` once acceptance passes.
+- For a choice inside a `ready` tab that has a sensible recommended option, take it without asking and write it down
+  under _Decisions_ in the tab's spec, so it can be revisited. Ask only when there is no good default or when it is
+  risky on real hardware.
 
 ## Commands
 
@@ -113,8 +116,12 @@ Data flow: `page → useMspPoll / store → api.ts → MspClient → Transport �
 - Everything must work against the mock FC: a feature isn't done until "Connect Mock FC" exercises it.
 - Byte layouts come from Betaflight firmware source (`src/main/msp/msp.c`, `msp_protocol.h`) — don't guess
   them. Decoders must tolerate shorter payloads from older firmware (check `reader.remaining`).
+  If there is a clone next to this repo (`../betaflight`), use it. Its `master` is newer than the firmware the app
+  targets, so compare with `origin/2026.6-maintenance`.
 - `erasableSyntaxOnly` is on: no `enum`, no constructor parameter properties, no namespaces. Use
   `as const` objects and explicit fields.
+- Text for users (landing page, meta description, README) doesn't pitch "runs in the browser" as a feature. Name what
+  the app does instead: simple setup, finding config issues, ESC settings. Notes on browser support are fine.
 - Use `import type` for type-only imports (`verbatimModuleSyntax`). Import via the `@/` alias.
 - Array/typed-array indexing yields `T | undefined`; handle it rather than asserting with `!`.
 - Writes that change FC settings must be explicit user actions; persisting needs `MSP_EEPROM_WRITE`.
